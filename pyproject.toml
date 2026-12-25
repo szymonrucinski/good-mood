@@ -13,13 +13,13 @@ dependencies = [
     # numerics + plotting
     "numpy>=1.26,<2.1",
     "matplotlib>=3.9,<3.10",
-    "pillow>=10.4",
+    "pillow>=13.0.0",
     # inference
     "onnxruntime>=1.19",
     # serving
-    "fastapi>=0.115,<0.116",
-    "uvicorn[standard]>=0.32,<0.33",
-    "gradio==5.50.0",  # pinned: looser ranges re-resolve to old gradio-client with a broken api_info
+    "fastapi>=0.115,<1",
+    "uvicorn[standard]>=0.32,<1",
+    "gradio>=6.16,<7",  # >=6.16: security fixes; <7: avoid breaking majors
     "python-multipart>=0.0.12",
     "huggingface-hub>=0.26",
 ]
@@ -27,8 +27,8 @@ dependencies = [
 [project.optional-dependencies]
 # Training + ONNX export (heavy: torch/CUDA). Install with: uv sync --extra train
 train = [
-    "torch==2.5.1",
-    "torchvision==0.20.1",
+    "torch==2.6.0",
+    "torchvision==0.21.0",
     "onnx>=1.17",
     "scikit-learn>=1.5,<1.6",
     "pandas>=2.2,<2.3",

@@ -166,11 +166,10 @@ footer { display: none !important; }
 
 # --- UI ----------------------------------------------------------------------
 
-with gr.Blocks(
-    theme=gr.themes.Soft(primary_hue="indigo"),
-    css=CSS,
-    title="Good Mood — Acoustic Emotion Lab",
-) as demo:
+# Gradio 6 takes theme/css at launch/mount time, not in gr.Blocks().
+THEME = gr.themes.Soft(primary_hue="indigo")
+
+with gr.Blocks(title="Good Mood — Acoustic Emotion Lab") as demo:
     gr.HTML(HERO_HTML)
     gr.HTML(STATS_HTML)
 
@@ -210,4 +209,4 @@ with gr.Blocks(
 
 
 if __name__ == "__main__":
-    demo.launch(ssr_mode=False)
+    demo.launch(ssr_mode=False, theme=THEME, css=CSS)

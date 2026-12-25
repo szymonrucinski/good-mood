@@ -10,7 +10,7 @@ from __future__ import annotations
 import gradio as gr
 from fastapi import FastAPI
 
-from ui import MODEL_LOADED, demo
+from ui import CSS, MODEL_LOADED, THEME, demo
 
 app = FastAPI(title="good-mood")
 
@@ -21,4 +21,4 @@ def health() -> dict:
     return {"status": "ok", "model_loaded": MODEL_LOADED, "backend": "onnxruntime"}
 
 
-app = gr.mount_gradio_app(app, demo, path="/")
+app = gr.mount_gradio_app(app, demo, path="/", theme=THEME, css=CSS)
